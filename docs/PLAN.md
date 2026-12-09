@@ -26,7 +26,7 @@ Ten phases, each small enough for one Claude Code session and one pull request. 
 **Goal:** a project that builds, lints, tests and runs CI before any real code exists.
 
 **Build**
-- [x] `go mod init github.com/OWNER/faultline`, `go 1.23` minimum (needed for `http.Request.Pattern`)
+- [x] `go mod init github.com/aditiakansha/faultline`, `go 1.23` minimum (needed for `http.Request.Pattern`)
 - [x] Folder skeleton from `AGENTS.md`, each package with a `doc.go`
 - [x] `cmd/faultline/main.go` with cobra: `faultline --version` and a stub `check` command that prints "not implemented" and exits 2
 - [x] `Makefile` with the targets in `AGENTS.md`
@@ -192,7 +192,7 @@ Ten phases, each small enough for one Claude Code session and one pull request. 
 - [ ] `goreleaser` config. Note: `pg_query_go` uses cgo, so build per-OS on native runners (matrix) instead of cross-compiling, or document `go install` as the primary path. Decide and record it in `docs/ARCHITECTURE.md`.
 - [ ] README: problem, 10-line quickstart, sample output, how it works, limitations (Postgres only, Go only, breaking changes only, needs traffic to know about an endpoint)
 - [ ] `CHANGELOG.md`, `SECURITY.md`, `CONTRIBUTING.md`, issue templates
-- [ ] Verify `go install github.com/OWNER/faultline/cmd/faultline@latest` works from a clean machine
+- [ ] Verify `go install github.com/aditiakansha/faultline/cmd/faultline@latest` works from a clean machine
 - [ ] Tag `v0.1.0`; publish release notes
 - [ ] `docs/rfcs/0001-collector-and-lock-analysis.md`: a short design for v2 (collector service, lock and rewrite analysis)
 

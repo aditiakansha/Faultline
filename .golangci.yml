@@ -21,12 +21,12 @@ linters:
         model-isolated:
           files: ["**/internal/model/**"]
           deny:
-            - pkg: github.com/OWNER/faultline
+            - pkg: github.com/aditiakansha/faultline
               desc: internal/model must not import other packages of this module
         nothing-imports-cmd:
           files: ["!**/cmd/**"]
           deny:
-            - pkg: github.com/OWNER/faultline/cmd
+            - pkg: github.com/aditiakansha/faultline/cmd
               desc: nothing imports cmd
     importas:
       alias:
@@ -42,4 +42,4 @@ formatters:
       sections:
         - standard
         - default
-        - prefix(github.com/OWNER/faultline)
+        - prefix(github.com/aditiakansha/faultline)

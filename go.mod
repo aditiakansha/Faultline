@@ -1,4 +1,4 @@
-module github.com/OWNER/faultline
+module github.com/aditiakansha/faultline
 
 go 1.23
 

@@ -47,10 +47,10 @@ Dependency direction points inward: `cmd` -> `internal/*`; `analyze` -> `store`,
 
 ### Imports and naming
 
-Go has no path aliases (no `@/` style). Every import is the full module path, e.g. `github.com/OWNER/faultline/internal/migration`. Keep imports readable this way:
+Go has no path aliases (no `@/` style). Every import is the full module path, e.g. `github.com/aditiakansha/faultline/internal/migration`. Keep imports readable this way:
 
 - Package names are short, lowercase, one word, and do not stutter: `migration.Parse`, not `migration.ParseMigration`.
-- Three import groups, separated by blank lines: standard library, third-party, this module. Enforced by `gci` with `standard, default, prefix(github.com/OWNER/faultline)`.
+- Three import groups, separated by blank lines: standard library, third-party, this module. Enforced by `gci` with `standard, default, prefix(github.com/aditiakansha/faultline)`.
 - Alias an import only to resolve a collision or a misleading name, and alias it the same way everywhere (enforced by the `importas` linter). Example: `pgquery "github.com/pganalyze/pg_query_go/v6"`.
 - No dot imports. Blank imports only for drivers, in the package that needs them (`_ "modernc.org/sqlite"`).
 

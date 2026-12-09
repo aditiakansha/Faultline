@@ -16,11 +16,11 @@ lint:
 
 fmt:
 	gofumpt -l -w .
-	gci write --skip-generated -s standard -s default -s 'prefix(github.com/OWNER/faultline)' .
+	gci write --skip-generated -s standard -s default -s 'prefix(github.com/aditiakansha/faultline)' .
 
 fmt-check:
 	@out="$$(gofumpt -l .)"; if [ -n "$$out" ]; then echo "gofumpt needed:"; echo "$$out"; exit 1; fi
-	@out="$$(gci list --skip-generated -s standard -s default -s 'prefix(github.com/OWNER/faultline)' .)"; if [ -n "$$out" ]; then echo "gci needed:"; echo "$$out"; exit 1; fi
+	@out="$$(gci list --skip-generated -s standard -s default -s 'prefix(github.com/aditiakansha/faultline)' .)"; if [ -n "$$out" ]; then echo "gci needed:"; echo "$$out"; exit 1; fi
 
 build:
 	go build -ldflags "-X main.version=$(VERSION)" -o $(BIN) ./cmd/faultline
