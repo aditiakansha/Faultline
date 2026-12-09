@@ -1,0 +1,14 @@
+# binaries and build output
+/bin/
+/dist/
+*.exe
+# stats databases
+*.db
+*.db-wal
+*.db-shm
+# tooling
+coverage.out
+.env
+.idea/
+.vscode/
+.DS_Store

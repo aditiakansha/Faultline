@@ -1,0 +1,45 @@
+version: "2"
+run:
+  timeout: 5m
+linters:
+  default: none
+  enable:
+    - errcheck
+    - govet
+    - staticcheck
+    - revive
+    - gosec
+    - errorlint
+    - gocritic
+    - unparam
+    - misspell
+    - importas
+    - depguard
+  settings:
+    depguard:
+      rules:
+        model-isolated:
+          files: ["**/internal/model/**"]
+          deny:
+            - pkg: github.com/OWNER/faultline
+              desc: internal/model must not import other packages of this module
+        nothing-imports-cmd:
+          files: ["!**/cmd/**"]
+          deny:
+            - pkg: github.com/OWNER/faultline/cmd
+              desc: nothing imports cmd
+    importas:
+      alias:
+        - pkg: github.com/pganalyze/pg_query_go/v6
+          alias: pgquery
+      no-unaliased: false
+formatters:
+  enable:
+    - gofumpt
+    - gci
+  settings:
+    gci:
+      sections:
+        - standard
+        - default
+        - prefix(github.com/OWNER/faultline)
